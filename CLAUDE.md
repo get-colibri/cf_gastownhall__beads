@@ -1,9 +1,6 @@
 # Instructions for AI Agents Working on Beads
 
-> **Reading order**: Architecture → `docs/CLAUDE.md` | Workflow → `AGENT_INSTRUCTIONS.md` | Quick ref → `AGENTS.md`
->
-> Run `bd prime` for AI-optimized context. Run `bd memories` to see persistent learnings.
-
+> **Reading order**: Architecture → `docs/CLAUDE.md` | Workflow → `AGENT_INSTRUCTIONS.md` | Quick ref → `AGENTS.md`Run `bd prime` for AI-optimized context. Run `bd memories` to see persistent learnings.
 ## Project Overview
 
 This is **beads** (command: `bd`), a Dolt-powered issue tracker designed for AI-supervised coding workflows. We dogfood our own tool!
@@ -13,6 +10,7 @@ This is **beads** (command: `bd`), a Dolt-powered issue tracker designed for AI-
 We use bd (beads) for issue tracking instead of Markdown TODOs or external tools.
 
 ### Quick Reference
+
 
 ```bash
 # Find ready work (no blockers)
@@ -105,6 +103,7 @@ Only `blocks` dependencies affect the ready work queue.
 
 ### File Organization
 
+
 ```
 beads/
 ├── cmd/bd/              # CLI commands (Cobra, one file per command)
@@ -130,6 +129,7 @@ beads/
 ### Git Workflow
 
 bd uses **Dolt** as its primary database with automatic versioning:
+
 
 ```bash
 # Each bd write auto-commits to Dolt history
@@ -222,10 +222,12 @@ When adding CLI output features, follow these design principles for consistent, 
 These cause cognitive overload and break visual consistency.
 
 **ALWAYS use small Unicode symbols** with semantic colors applied via lipgloss:
+
 - Status: `○ ◐ ● ✓ ❄`
 - Priority: `●` (filled circle with color)
 
 ### Status Icons (use consistently across all commands)
+
 
 ```
 ○ open        - Available to work (white/default)
@@ -263,6 +265,7 @@ Format: `● P0` (filled circle icon + label, colored by priority)
 
 Use exported styles from the `ui` package:
 
+
 ```go
 // Status styles
 ui.StatusInProgressStyle  // Yellow - active work
@@ -285,6 +288,7 @@ ui.RenderMuted(text), ui.RenderAccent(text)
 
 ### Example Usage
 
+
 ```go
 // Status icon with semantic color
 switch issue.Status {
@@ -300,6 +304,7 @@ case types.StatusClosed:
 ```
 
 ## Building and Testing
+
 
 ```bash
 # Build (uses gms_pure_go tag, CGO)
@@ -322,8 +327,7 @@ bd ready
 ```
 
 > **WARNING**: Never use bare `go build -o bd` or `go install` — they miss the
-> required `gms_pure_go` tag and create stale binaries. Always use `make install`.
-
+required `gms_pure_go` tag and create stale binaries. Always use `make install`.
 ## Release Process (Maintainers)
 
 1. Update version in code (if applicable)
@@ -332,9 +336,7 @@ bd ready
 4. Tag release: `git tag v0.x.0`
 5. Push tag: `git push origin v0.x.0`
 6. GitHub Actions handles the rest
-
 ---
 
 **Remember**: We're building this tool to help AI agents like you! If you find the workflow confusing or have ideas for improvement, create an issue with your feedback.
-
 Happy coding!
