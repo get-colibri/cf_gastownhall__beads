@@ -1,11 +1,9 @@
 # Instructions for AI Agents Working on Beads
 
 > **Reading order**: Architecture → `docs/CLAUDE.md` | Workflow → `AGENT_INSTRUCTIONS.md` | Quick ref → `AGENTS.md`Run `bd prime` for AI-optimized context. Run `bd memories` to see persistent learnings.
-## Project Overview
+## Project Overviewla
 
 This is **beads** (command: `bd`), a Dolt-powered issue tracker designed for AI-supervised coding workflows. We dogfood our own tool!
-
-&#8203;
 
 ## Issue Tracking
 
